@@ -101,7 +101,7 @@ class LimitsTile : public tessera::Tile {
       lv_obj_set_style_text_align(s.reset, LV_TEXT_ALIGN_RIGHT, 0);
       // The name stands on the value's baseline.
       const lv_font_t *ft = ui::font(Font::TITLE), *fb = ui::font(Font::BODY);
-      const int drop = ft && fb ? std::max(0, (ft->line_height - ft->base_line) - (fb->line_height - fb->base_line)) : 0;
+      const int drop = ft && fb ? std::max<int>(0, (ft->line_height - ft->base_line) - (fb->line_height - fb->base_line)) : 0;
       s.name_y = y + drop;
       s.low_y = y + top_h + ui::px(2);
       y += row_h_ + step_gap;
@@ -122,7 +122,7 @@ class LimitsTile : public tessera::Tile {
       const double at = e["attributes"]["resets_at"] | 0.0;  // a moment comes as seconds since 1970
       r.resets_at = at > 0 ? static_cast<uint32_t>(at) : 0;
       if (!*state || end == state || !std::isfinite(v)) {
-        snprintf(r.text, sizeof(r.text), "%s", plugin_->text("none").c_str());
+        snprintf(r.text, sizeof(r.text), "%s", plugin_->text("none"));
         continue;
       }
       r.valid = true;
@@ -179,9 +179,9 @@ class LimitsTile : public tessera::Tile {
     if (r.resets_at <= epoch) return plugin_->text("reset_now");
     const uint32_t left = r.resets_at - epoch;
     const uint32_t minutes = (left + 59) / 60;
-    if (minutes < 60) return tessera::fill(plugin_->text("in_m").c_str(), "m", std::to_string(minutes));
+    if (minutes < 60) return tessera::fill(plugin_->text("in_m"), "m", std::to_string(minutes));
     if (left < 86400) {
-      std::string t = tessera::fill(plugin_->text("in_hm").c_str(), "h", std::to_string(minutes / 60));
+      std::string t = tessera::fill(plugin_->text("in_hm"), "h", std::to_string(minutes / 60));
       return tessera::fill(t.c_str(), "m", std::to_string(minutes % 60));
     }
     return tessera::date_text(r.resets_at) + " " + tessera::clock_text(r.resets_at);
