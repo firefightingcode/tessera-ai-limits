@@ -1,0 +1,21 @@
+# What tools/preview.py shows: a Claude subscription's limits and two API balances, as the sensors of README.md give
+# them. Never put a secret here.
+tiles:
+  - tile: limits
+    name: AI limits
+    options: { row1: sensor.claude_5h, row2: sensor.claude_7d, row3: sensor.claude_7d_opus, row4: sensor.openrouter_credits, row5: sensor.anthropic_api_cost_month }
+  - tile: limits
+    name: Busy
+    options: { row1: sensor.claude_5h_busy, row2: sensor.claude_7d }
+    sizes: [1x1, 2x1]
+  - tile: limits
+    name: Nothing chosen
+    sizes: [1x1]
+
+states:
+  sensor.claude_5h: { state: "42", attributes: { friendly_name: Claude 5 h, unit_of_measurement: "%", resets_at: "{now+2h}" } }
+  sensor.claude_5h_busy: { state: "93", attributes: { friendly_name: Claude 5 h, unit_of_measurement: "%", resets_at: "{now+38m}" } }
+  sensor.claude_7d: { state: "78", attributes: { friendly_name: Claude week, unit_of_measurement: "%", resets_at: "{now+3d}" } }
+  sensor.claude_7d_opus: { state: "12", attributes: { friendly_name: Claude week Opus, unit_of_measurement: "%", resets_at: "{now+3d}" } }
+  sensor.openrouter_credits: { state: "17.42", attributes: { friendly_name: OpenRouter credit, unit_of_measurement: "$" } }
+  sensor.anthropic_api_cost_month: { state: "31.08", attributes: { friendly_name: Anthropic API this month, unit_of_measurement: "$" } }

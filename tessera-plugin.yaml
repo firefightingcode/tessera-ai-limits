@@ -1,0 +1,36 @@
+# AI limits: how much of each AI plan or credit balance is used, as bars, from sensors of Home Assistant a person
+# chooses (a Claude subscription's 5-hour and weekly limits, an API account's credit or month's cost). The plugin
+# reads only entities: the accounts and their keys stay in Home Assistant (README.md, "Where the values come from").
+# Every field is explained in docs/MANIFEST.md of the tessera-plugins repository.
+id: ai_limits
+version: 0.1.0
+api: "0.15"
+icon: robot
+maintainer: firefightingcode
+license: MIT
+stage: beta
+topics: [tech, money]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 12
+
+tiles:
+  - id: limits
+    name: tile_name
+    icon: robot
+    sizes: { min: 1x1, max: 4x4 }
+    # Up to six rows of a few labels and two blocks each; the tile and its parts live in PSRAM on boards that have it.
+    memory: 1200
+    example: tile_example
+    options:
+      # Each row is one entity: a percentage gets a bar, anything else (a credit, a cost) its value and unit.
+      # An attribute resets_at (a moment) adds when the limit starts again.
+      - { id: row1, kind: entity, domains: [sensor, number, input_number], attributes: [unit_of_measurement, resets_at], label: opt_row1, hint: opt_row_hint }
+      - { id: row2, kind: entity, domains: [sensor, number, input_number], attributes: [unit_of_measurement, resets_at], label: opt_row2 }
+      - { id: row3, kind: entity, domains: [sensor, number, input_number], attributes: [unit_of_measurement, resets_at], label: opt_row3 }
+      - { id: row4, kind: entity, domains: [sensor, number, input_number], attributes: [unit_of_measurement, resets_at], label: opt_row4 }
+      - { id: row5, kind: entity, domains: [sensor, number, input_number], attributes: [unit_of_measurement, resets_at], label: opt_row5 }
+      - { id: row6, kind: entity, domains: [sensor, number, input_number], attributes: [unit_of_measurement, resets_at], label: opt_row6 }
+      - { id: warn, kind: number, min: 10, max: 100, step: 5, unit: "%", default: 75, label: opt_warn, hint: opt_warn_hint }
+      - { id: alert, kind: number, min: 10, max: 100, step: 5, unit: "%", default: 90, label: opt_alert, hint: opt_alert_hint }

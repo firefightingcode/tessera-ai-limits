@@ -1,0 +1,27 @@
+{
+  "_meta": { "name": "Deutsch" },
+  "screen": {
+    "choose": "Limits zum Anzeigen wählen",
+    "none": "--",
+    "reset_now": "wird zurückgesetzt",
+    "in_m": "in {m} Min.",
+    "in_hm": "in {h} Std. {m} Min."
+  },
+  "app": {
+    "name": "KI-Limits",
+    "summary": "Wie viel deiner KI-Abos und Guthaben verbraucht ist, mit Balken und Reset-Zeit.",
+    "tile_name": "KI-Limits",
+    "tile_example": "5-Std.-Limit 42 % · Reset in 2 Std.",
+    "opt_row1": "Limit 1",
+    "opt_row2": "Limit 2",
+    "opt_row3": "Limit 3",
+    "opt_row4": "Limit 4",
+    "opt_row5": "Limit 5",
+    "opt_row6": "Limit 6",
+    "opt_row_hint": "Ein Sensor für ein Limit oder Guthaben. In % gibt es einen Balken; ein Attribut resets_at zeigt den Reset.",
+    "opt_warn": "Gelb ab",
+    "opt_warn_hint": "Ab diesem Verbrauch wird der Balken gelb.",
+    "opt_alert": "Rot ab",
+    "opt_alert_hint": "Ab diesem Verbrauch werden Balken und Wert rot."
+  }
+}
