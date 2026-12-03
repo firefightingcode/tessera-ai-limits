@@ -3,7 +3,11 @@
 tiles:
   - tile: limits
     name: AI limits
-    options: { row1: sensor.claude_5h, row2: sensor.claude_7d, row3: sensor.claude_7d_opus, row4: sensor.openrouter_credits, row5: sensor.anthropic_api_cost_month }
+    options: { row1: sensor.claude_5h, name1: Pro 5 h, row2: sensor.claude_7d, name2: Pro week, row3: sensor.claude_7d_opus, row4: sensor.openrouter_credits, name4: OpenRouter, row5: sensor.anthropic_api_cost_month }
+  - tile: limits
+    name: One credit
+    options: { row1: sensor.openrouter_credits, name1: OpenRouter }
+    sizes: [1x1, 2x1, 2x2]
   - tile: limits
     name: Busy
     options: { row1: sensor.claude_5h_busy, row2: sensor.claude_7d }

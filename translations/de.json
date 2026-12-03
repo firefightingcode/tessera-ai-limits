@@ -1,5 +1,7 @@
 {
-  "_meta": { "name": "Deutsch" },
+  "_meta": {
+    "name": "Deutsch"
+  },
   "screen": {
     "choose": "Limits zum Anzeigen wählen",
     "none": "--",
@@ -9,16 +11,23 @@
   },
   "app": {
     "name": "KI-Limits",
-    "summary": "Wie viel deiner KI-Abos und Guthaben verbraucht ist, mit Balken und Reset-Zeit.",
+    "summary": "Wie viel deiner KI-Abos und Guthaben verbraucht ist: Limits als Balken mit Reset-Zeit, Guthaben und Kosten mit dem Verlauf der letzten Woche.",
     "tile_name": "KI-Limits",
     "tile_example": "5-Std.-Limit 42 % · Reset in 2 Std.",
     "opt_row1": "Limit 1",
+    "opt_name1": "Anzeigename 1",
     "opt_row2": "Limit 2",
+    "opt_name2": "Anzeigename 2",
     "opt_row3": "Limit 3",
+    "opt_name3": "Anzeigename 3",
     "opt_row4": "Limit 4",
+    "opt_name4": "Anzeigename 4",
     "opt_row5": "Limit 5",
+    "opt_name5": "Anzeigename 5",
     "opt_row6": "Limit 6",
-    "opt_row_hint": "Ein Sensor für ein Limit oder Guthaben. In % gibt es einen Balken; ein Attribut resets_at zeigt den Reset.",
+    "opt_name6": "Anzeigename 6",
+    "opt_row_hint": "Ein Sensor für ein Limit oder Guthaben. In % gibt es einen Balken, ein Attribut resets_at zeigt den Reset. Andere Werte zeigen ihre letzte Woche als Linie, wenn Home Assistant Statistiken für sie führt (state_class).",
+    "opt_name_hint": "Statt des Namens aus Home Assistant, z. B. „Pro Woche“. Leer: der Name der Entität.",
     "opt_warn": "Gelb ab",
     "opt_warn_hint": "Ab diesem Verbrauch wird der Balken gelb.",
     "opt_alert": "Rot ab",

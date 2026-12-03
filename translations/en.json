@@ -1,5 +1,7 @@
 {
-  "_meta": { "name": "English" },
+  "_meta": {
+    "name": "English"
+  },
   "screen": {
     "choose": "Choose the limits to show",
     "none": "--",
@@ -9,16 +11,23 @@
   },
   "app": {
     "name": "AI limits",
-    "summary": "How much of your AI plans and credits is used, with bars and when each limit resets.",
+    "summary": "How much of your AI plans and credit is used: limits as bars with their reset, credit and cost with their last week as a line.",
     "tile_name": "AI limits",
     "tile_example": "5-hour limit 42% · resets in 2 h",
     "opt_row1": "Limit 1",
+    "opt_name1": "Display name 1",
     "opt_row2": "Limit 2",
+    "opt_name2": "Display name 2",
     "opt_row3": "Limit 3",
+    "opt_name3": "Display name 3",
     "opt_row4": "Limit 4",
+    "opt_name4": "Display name 4",
     "opt_row5": "Limit 5",
+    "opt_name5": "Display name 5",
     "opt_row6": "Limit 6",
-    "opt_row_hint": "A sensor of a limit or a balance. In % it gets a bar; an attribute resets_at adds when it resets.",
+    "opt_name6": "Display name 6",
+    "opt_row_hint": "A sensor of a limit or a balance. In % it gets a bar, and an attribute resets_at adds when it resets. Other values show their last week as a line when Home Assistant keeps statistics for them (state_class).",
+    "opt_name_hint": "Shown instead of the name from Home Assistant, such as \"Pro week\". Empty: the entity's name.",
     "opt_warn": "Amber from",
     "opt_warn_hint": "A bar turns amber from this share used.",
     "opt_alert": "Red from",
